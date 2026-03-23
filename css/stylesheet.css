@@ -1,0 +1,271 @@
+body{
+  background-color: #f0f0f0;
+  color: #0f0f0f;
+  font-family: Arial;
+  transition: color 0.2s ease-out, background-color 0.2s ease-out;
+}
+
+::selection {  background-color: #ffff88;  color: #fff; }
+::-moz-selection {  background-color: #ffff88;  color: #fff;  }
+
+
+
+.tabLine{
+  display: flex;
+  justify-content: center;
+}
+
+/* appliqué à tous les boutons en général : */
+button{
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+/* appliqué aux boutons d'onglet : */
+.tablinks{
+  margin: 15px;
+  padding: 5px 25px 5px 25px;
+  background-color: #000;
+  color: #ffff88;
+  font-family: Arial;
+  border-radius: 70px;
+  transition: 0.5s;
+}
+
+.tablinks:hover {
+  background-color: #292929;
+}
+
+.tab button.active {
+  background-color: #292929;
+}
+
+/* bouton d'inversion de couleur : */
+#colorToggleButton {
+  margin: 15px;
+  width: 2em;
+  height: 2em;
+  border: solid 3px #0f0f0f;
+  font-family: Arial;
+  border-radius: 70px;
+  transition: 1s;
+  background-color: #f0f0f0;
+  transition: color 0.2s ease-out, background-color 0.2s ease-out;
+}
+
+/* axe de changement de la taille du texte variable : */
+input[type="range"] {
+  width: 110px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    margin: 0 15px 0 15px;
+}
+/***** Thumb Styles *****/
+/***** Chrome, Safari, Opera, and Edge Chromium *****/
+
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: #000;
+  height: 5px;
+  border-radius: 5px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+   -webkit-appearance: none; /* Override default look */
+   appearance: none;
+   margin-top: -5px; /* Centers thumb on the track */
+   border-radius: 50px;
+   background-color: #ffff88;
+   height: 15px;
+   width: 15px;
+}
+
+/******** Firefox ********/
+input[type="range"]::-moz-range-track {
+  background: #000;
+  height: 5px;
+  border-radius: 5px;
+}
+
+input[type="range"]::-moz-range-thumb {
+    border: none;
+    border-radius: 50px;
+    background-color: #ffff88;
+    height: 15px;
+    width: 15px;
+}
+
+.custom-range.inverted::-moz-range-track {
+  background: #f0f0f0;
+}
+
+.custom-range.inverted::-webkit-slider-runnable-track{
+  background: #f0f0f0;
+}
+
+.tabcontent{
+  display: none;
+  margin-bottom: 50px;
+}
+
+footer{
+  position: fixed;
+    display: block;
+    width: 100vw;
+  color: #000;
+  text-align: center;
+  margin: 0 0 15px 0;
+  font-size: 0.9em;
+  bottom: 0;
+}
+
+footer p{
+  text-align: center;
+  background-color: #ff8;
+  padding: 5px 25px 5px 25px;
+  width: fit-content;
+  margin: auto;
+  border-radius: 70px;
+}
+
+
+h2{
+  font-family: sans-serif;
+  margin: 25px 25px 5px 25px;
+}
+
+.amourBig{
+  font-size: 20vw;
+  text-align: center;
+  font-family: "Souffle_Lien";
+  transition: font-size 0.1s ease;
+}
+
+.boutonCode{
+  background-color: #ffff88;
+  color: black;
+  font-family: Arial;
+  margin-left: 25px;
+  padding: 5px 25px 5px 25px;
+  border-radius: 70px;
+}
+
+code{
+  display: none;
+  margin-left: 25px;
+  padding: 5px 25px 5px 25px;
+  background-color: #fafafa;
+  color: #5b5b5b;
+  font-family: monospace;
+  max-width: fit-content;
+}
+
+
+p.graisse400{
+  font-variation-settings: "wght" 400;
+}
+
+p.graisse500{
+  font-variation-settings: "wght" 500;
+}
+
+p.graisse600{
+  font-variation-settings: "wght" 600;
+}
+
+p.graisse700{
+  font-variation-settings: "wght" 700;
+}
+
+p.graisse800{
+  font-variation-settings: "wght" 800;
+}
+
+p#survol{
+  font-variation-settings: "wght" 400;
+  transition: font-variation-settings 0.3s ease;
+  cursor: pointer;
+}
+
+
+p#survol:hover {
+  font-variation-settings: "wght" 800;
+}
+
+#anim{
+  cursor: ew-resize;
+}
+
+#hasard{
+  transition: font-weight 0.2s ease-out;
+}
+
+
+
+@media screen and (max-width: 800px) {
+  .tabLine {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 10px 0 0 10px;
+  }
+
+  .tablinks {
+    margin: 2px;
+    padding: 5px 25px 5px 25px;
+    background-color: #000;
+    color: #ffff88;
+    font-family: Arial;
+    border-radius: 70px;
+    transition: 0.5s;
+  }
+
+  #colorToggleButton {
+  margin: 5px 0 0 15px;
+}
+
+code{
+  margin-right: 10px;
+}
+
+}
+
+
+
+
+
+
+/***
+*          .
+*      .x88888x.                      ..
+*     :8**888888X.  :>        u.     888>         u.
+*     f    `888888x./   ...ue888b    "8P    ...ue888b
+*    '       `*88888~   888R Y888r    .     888R Y888r
+*     \.    .  `?)X.    888R I888>  u888u.  888R I888>
+*      `~=-^   X88> ~   888R I888> `'888E   888R I888>
+*             X8888  ~  888R I888>   888E   888R I888>
+*             488888   u8888cJ888    888E  u8888cJ888     .
+*     .xx.     88888X   "*888*P"     888E   "*888*P"    .@8c
+*    '*8888.   '88888>    'Y"        888E     'Y"      '%888"
+*      88888    '8888>               888E                ^*
+*      `8888>    `888                888E
+*       "8888     8%                 888P
+*        `"888x:-"                 .J88" "
+*         ...     ..                                  ..
+*      .=*8888x <"?88h.                             dF
+*     X>  '8888H> '8888                 u.    u.   '88bu.             u.
+*    '88h. `8888   8888        .u     x@88k u@88c. '*88888bu    ...ue888b
+*    '8888 '8888    "88>    ud8888.  ^"8888""8888"   ^"*8888N   888R Y888r
+*     `888 '8888.xH888x.  :888'8888.   8888  888R   beWE "888L  888R I888>
+*       X" :88*~  `*8888> d888 '88%"   8888  888R   888E  888E  888R I888>
+*     ~"   !"`      "888> 8888.+"      8888  888R   888E  888E  888R I888>
+*      .H8888h.      ?88  8888L        8888  888R   888E  888F u8888cJ888
+*     :"^"88888h.    '!   '8888c. .+  "*88*" 8888" .888N..888   "*888*P"
+*     ^    "88888hx.+"     "88888%      ""   'Y"    `"888*""      'Y"
+*            ^"**""          "YP'                      ""
+*
+*/

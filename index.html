@@ -1,0 +1,228 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="initial-scale=1, maximum-scale=1">
+
+	<link rel="stylesheet" type="text/css" href="css/reset.css">
+	<link rel="stylesheet" type="text/css" href="fonts/fonts.css">
+	<link rel="stylesheet" type="text/css" href="css/stylesheet.css">
+
+	<script src="scripts/jquery-3.6.0.min.js"></script>
+	<script src="scripts/script.js"></script>
+
+	<title> </title>
+</head>
+
+<body>
+
+
+	<div class="tabLine">
+
+	  <button id="defaultOpen" class="tablinks" onclick="openTab(event, 'displayGraisse')">graisses fixes</button>
+	  <button class="tablinks" onclick="openTab(event, 'displayEvent2')">survol</button>
+	  <button class="tablinks" onclick="openTab(event, 'displayEvent3')">de gauche à droite</button>
+		<button class="tablinks" onclick="openTab(event, 'displayEvent4')">au hasard</button>
+		<button id="colorToggleButton" onclick="toggleColorInversion()"></button>
+		  <input type="range" class="custom-range" id="sizeRange" min="5" max="25" value="20" step="1" oninput="changeTextSize(this.value)">
+
+	</div>
+
+	<div id="displayGraisse" class="texte tabcontent">
+		<h2>400</h2>
+
+		<p class="graisse400 amourBig">
+			AMOUR
+		</p>
+		<button class="boutonCode">voir le code</button>
+  <code class="corpsCode">p.graisse400{
+	  font-variation-settings: "wght" 400;
+	}</code>
+
+
+		<h2>500</h2>
+		<p class="graisse500 amourBig">
+			AMOUR
+		</p>
+		<button class="boutonCode">voir le code</button>
+  <code class="corpsCode">p.graisse500{
+	  font-variation-settings: "wght" 500;
+	}</code>
+
+		<h2>600</h2>
+		<p class="graisse600 amourBig">
+			AMOUR
+		</p>
+		<button class="boutonCode">voir le code</button>
+	<code class="corpsCode">p.graisse600{
+		font-variation-settings: "wght" 600;
+	}</code>
+
+		<h2>700</h2>
+		<p class="graisse700 amourBig">
+			AMOUR
+		</p>
+		<button class="boutonCode">voir le code</button>
+	<code class="corpsCode">p.graisse700{
+		font-variation-settings: "wght" 700;
+	}</code>
+
+		<h2>800</h2>
+		<p class="graisse800 amourBig">
+			AMOUR
+		</p>
+
+	<button class="boutonCode">voir le code</button>
+<code class="corpsCode">p.graisse800{
+	font-variation-settings: "wght" 800;
+}</code>
+	</div>
+
+<div id="displayEvent2" class="texte tabcontent">
+<h2>400 &rarr; 800</h2>
+<p id="survol" class="amourBig">
+	AMOUR
+</p>
+<button class="boutonCode">voir le code</button>
+<code class="corpsCode">p#survol{<br>
+  font-variation-settings: "wght" 400; <br>
+  transition: font-variation-settings 0.3s ease;<br>
+}<br>
+<br>
+p#survol:hover {<br>
+  font-variation-settings: "wght" 800;<br>
+}</code>
+</div>
+
+<div id="displayEvent3" class="texte tabcontent">
+	<h2 id="weightActuel"></h2>
+	<p id="anim" class="amourBig">
+		AMOUR
+	</p>
+	<button class="boutonCode">voir le code</button>
+	<code class="corpsCode">  document.addEventListener('mousemove', function (event) {<br>
+	    const windowWidth = window.innerWidth;<br>
+	    const percentage = event.clientX / windowWidth;<br>
+	    const fontWeight = 400 + Math.round(percentage * 400);<br>
+	    document.getElementById('anim').style.fontWeight = fontWeight;<br>
+		 document.getElementById('weightActuel').textContent = `Graisse : ${Math.round(fontWeight)}`;<br>
+	  });</code>
+</div>
+
+<div id="displayEvent4" class="texte tabcontent">
+	<h2 id="weightHasard"></h2>
+	<p id="hasard" class="amourBig">
+		AMOUR
+	</p>
+	<button class="boutonCode">voir le code</button>
+	<code class="corpsCode">  setInterval(function() {<br>
+	    const randomWeight = Math.floor(Math.random() * 401) + 400;<br>
+	    document.getElementById('hasard').style.fontWeight = randomWeight;<br>
+	    document.getElementById('weightHasard').textContent = `hasard!!!! : ${Math.round(randomWeight)}`;<br>
+	  }, 1000);</code>
+</div>
+
+
+
+
+
+
+<footer>
+<p>
+Souffle dessinée par Héloïse, minisite codé par Jojo
+</p>
+</footer>
+
+	<script>
+
+let isColorInverted = false;
+
+function toggleColorInversion() {
+  const body = document.body;
+  const colorToggleButton = document.getElementById('colorToggleButton');
+  const rangeInputs = document.querySelectorAll('.custom-range');
+
+  if (!isColorInverted) {
+    // Set inverted colors
+    body.style.color = '#f0f0f0';
+    body.style.backgroundColor = '#0f0f0f';
+    colorToggleButton.style.border = 'solid 3px #f0f0f0';
+    colorToggleButton.style.backgroundColor = '#0f0f0f';
+
+    // Change range track background color to #f0f0f0
+    rangeInputs.forEach(input => {
+      input.classList.add('inverted');
+    });
+  } else {
+    // Set normal colors
+    body.style.color = '#0f0f0f';
+    body.style.backgroundColor = '#f0f0f0';
+    colorToggleButton.style.border = 'solid 3px #0f0f0f';
+    colorToggleButton.style.backgroundColor = '#f0f0f0';
+
+    // Change range track background color to #000
+    rangeInputs.forEach(input => {
+      input.classList.remove('inverted');
+    });
+  }
+
+  isColorInverted = !isColorInverted;
+}
+
+	//LES ONGLETS
+	function openTab(evt, tabName) {
+	  var i, tabcontent, tablinks;
+	  tabcontent = document.getElementsByClassName("tabcontent");
+	  for (i = 0; i < tabcontent.length; i++) {
+	    tabcontent[i].style.display = "none";
+	  }
+	  tablinks = document.getElementsByClassName("tablinks");
+	  for (i = 0; i < tablinks.length; i++) {
+	    tablinks[i].className = tablinks[i].className.replace(" active", "");
+	  }
+	  document.getElementById(tabName).style.display = "block";
+	  evt.currentTarget.className += " active";
+	}
+
+	// Get the element with id="defaultOpen" and click on it
+document.getElementById("defaultOpen").click();
+
+
+	function changeTextSize(value) {
+	const dynamicTextElements = document.querySelectorAll('.amourBig');
+
+	dynamicTextElements.forEach(function(element) {
+		element.style.fontSize = `${value}vw`;
+	});
+}
+
+	//TYPO VARIABLE WEIGHT SELON LARGEUR ECRAN
+  document.addEventListener('mousemove', function (event) {
+    // Get the width of the window
+    const windowWidth = window.innerWidth;
+
+    // Calculate the percentage position of the mouse from the left
+    const percentage = event.clientX / windowWidth;
+
+    // Map the percentage to the font weight range (400 to 800)
+    const fontWeight = 400 + Math.round(percentage * 400);
+
+    // Update the font weight
+    document.getElementById('anim').style.fontWeight = fontWeight;
+
+		// Update the legend
+	 document.getElementById('weightActuel').textContent = `Graisse : ${Math.round(fontWeight)}`;
+  });
+
+	//RANDOM weight
+	// New script to set a random font weight every second
+  setInterval(function() {
+    const randomWeight = Math.floor(Math.random() * 401) + 400;
+		// Random value between 400 and 800
+    document.getElementById('hasard').style.fontWeight = randomWeight;
+    document.getElementById('weightHasard').textContent = `hasard!!!! : ${Math.round(randomWeight)}`;
+  }, 1000);
+</script>
+
+</body>
+</html>
